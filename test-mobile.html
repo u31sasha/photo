@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Test - Portraits</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mobile.css" media="screen and (max-width: 768px)">
+    <style>
+        body { padding: 20px; background: #f0f0f0; }
+        .test-info { background: white; padding: 10px; margin: 10px 0; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div class="test-info">
+        <h2>Mobile Portrait Test</h2>
+        <p>Open in mobile view (DevTools -> responsive mode, width < 768px)</p>
+        <p>Portraits should show 3 cards in one line</p>
+    </div>
+
+    <main class="portfolio-bg-portraits">
+        <div class="container">
+            <h1 class="page-title">Portrait Photography</h1>
+
+            <div class="grid">
+                <div class="portfolio-item">
+                    <a href="#" style="text-decoration: none; color: inherit;">
+                        <div class="portfolio-preview">
+                            <img src="1f236b055074f50a5db7db201390ce54.jpg" alt="Beach Portrait" loading="lazy">
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>Beach Shoots</h3>
+                            <p>Natural lighting</p>
+                            <span class="view-gallery-btn">View Gallery</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="portfolio-item">
+                    <a href="#" style="text-decoration: none; color: inherit;">
+                        <div class="portfolio-preview">
+                            <img src="Studio shoots/67e1da3e03128b757ec6c60af6014545.jpg" alt="Studio Portrait" loading="lazy">
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>Studio</h3>
+                            <p>Professional lighting</p>
+                            <span class="view-gallery-btn">View Gallery</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="portfolio-item">
+                    <a href="#" style="text-decoration: none; color: inherit;">
+                        <div class="portfolio-preview">
+                            <img src="Urban/0932f6efd74ad502cc2b764e0fcf3c6e.jpg" alt="Urban Portrait" loading="lazy">
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>Urban & Outdoor</h3>
+                            <p>City streets</p>
+                            <span class="view-gallery-btn">View Gallery</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

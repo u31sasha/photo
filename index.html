@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sasha S Photos - San Diego Photographer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Mobile-specific styles loaded conditionally -->
+    <link rel="stylesheet" href="mobile.css" media="screen and (max-width: 768px)">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#home" class="logo">Sasha S Photos</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section hero">
+            <div class="container">
+                <div class="hero-slider reveal" role="region" aria-label="Photo gallery">
+                    <div class="slider-container">
+                        <div class="slide active">
+                            <img src="Z5hClZbqstJ996lH_SeptemberWeddinattheVillaBellezza-E+J-2243.jpg.avif" alt="Beautiful wedding photography at Villa Bellezza" class="hero-photo">
+                        </div>
+                        <div class="slide">
+                            <img src="d5667b4da865f7954d030ac4f44b8481.jpg" alt="Romantic couple portrait session" class="hero-photo">
+                        </div>
+                        <div class="slide">
+                            <img src="1f236b055074f50a5db7db201390ce54.jpg" alt="Professional headshot photography" class="hero-photo">
+                        </div>
+                    </div>
+
+                    <!-- Navigation arrows -->
+                    <button class="slider-arrow slider-arrow-prev" aria-label="Previous slide">
+                        <span>◀</span>
+                    </button>
+                    <button class="slider-arrow slider-arrow-next" aria-label="Next slide">
+                        <span>▶</span>
+                    </button>
+
+                    <!-- Dot indicators -->
+                    <div class="slider-dots">
+                        <button class="slider-dot active" aria-label="Go to slide 1" data-slide="0"></button>
+                        <button class="slider-dot" aria-label="Go to slide 2" data-slide="1"></button>
+                        <button class="slider-dot" aria-label="Go to slide 3" data-slide="2"></button>
+                    </div>
+                </div>
+
+                <!-- Text content below slider -->
+                <div class="hero-content">
+                    <h1 class="reveal reveal-delay-1">San Diego Photographer for Portraits, Families & Events</h1>
+                    <p class="reveal reveal-delay-2">Professional photography services throughout Southern California</p>
+                    <div class="hero-cta reveal reveal-delay-3">
+                        <a href="#contact" class="btn btn-large">Book a Shoot</a>
+                        <p class="cta-subtitle">Free consultation</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Offers Section -->
+        <section id="offers" class="section offers-section">
+            <div class="container">
+                <h2 class="page-title reveal">My Photography Services</h2>
+
+                <div class="offers-grid reveal reveal-delay-1">
+                    <!-- Portraits Card -->
+                    <div class="offer-card offer-card-portraits reveal">
+                        <h3 class="offer-title">Portraits</h3>
+                        <p class="offer-description">Authentic portraits that reflect your true personality, whether in studio or outdoors. Relaxed sessions, timeless results.</p>
+                        <div class="offer-price">from $200</div>
+                        <div class="offer-buttons">
+                            <a href="portfolio/portraits.html" class="btn-secondary" aria-label="View Portrait portfolio">View Portfolio</a>
+                            <a href="services/index.html#portraits" class="btn" aria-label="View Portrait packages">View Packages</a>
+                        </div>
+                    </div>
+
+                    <!-- Family Card -->
+                    <div class="offer-card offer-card-family reveal">
+                        <h3 class="offer-title">Family</h3>
+                        <p class="offer-description">Warm and emotional family sessions capturing love, laughter, and real connections. Natural, heartfelt memories to treasure forever.</p>
+                        <div class="offer-price">from $250</div>
+                        <div class="offer-buttons">
+                            <a href="portfolio/family.html" class="btn-secondary" aria-label="View Family portfolio">View Portfolio</a>
+                            <a href="services/index.html#family" class="btn" aria-label="View Family packages">View Packages</a>
+                        </div>
+                    </div>
+
+                    <!-- Events Card -->
+                    <div class="offer-card offer-card-events reveal">
+                        <h3 class="offer-title">Events</h3>
+                        <p class="offer-description">From weddings to birthdays, I capture every detail and emotion of your special day. Relive the moments through timeless photos.</p>
+                        <div class="offer-price">from $400</div>
+                        <div class="offer-buttons">
+                            <a href="portfolio/events.html" class="btn-secondary" aria-label="View Events portfolio">View Portfolio</a>
+                            <a href="services/index.html#events" class="btn" aria-label="View Events packages">View Packages</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="section">
+            <div class="container">
+                <h1 class="page-title reveal">Portfolio</h1>
+
+                <div class="portfolio-nav reveal reveal-delay-1">
+                    <a href="portfolio/portraits.html">Portraits</a>
+                    <a href="portfolio/family.html">Family</a>
+                    <a href="portfolio/events.html">Events</a>
+                </div>
+
+                <div class="grid">
+                    <a href="portfolio/portraits.html" class="portfolio-item reveal" style="background-image: url('Portrait Photography - beach shoots/db24fb09fcdb8c505a89a72df352d738.jpg'); background-size: cover; background-position: center;">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-content">
+                                <h3 class="portfolio-title">Portrait Photography</h3>
+                                <p class="portfolio-subtitle">Natural, modern portraits</p>
+                                <span class="portfolio-cta">View Gallery →</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="portfolio/family.html" class="portfolio-item reveal" style="background-image: url('family beach/a7ccb9c950a10819c22f7e306fc6be08.jpg'); background-size: cover; background-position: center;">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-content">
+                                <h3 class="portfolio-title">Family Photography</h3>
+                                <p class="portfolio-subtitle">Warm, candid moments</p>
+                                <span class="portfolio-cta">View Gallery →</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="portfolio/events.html" class="portfolio-item reveal" style="background-image: url('wedding/80d699309ad19f26ea2c9e22aab4705a.jpg'); background-size: cover; background-position: center;">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-content">
+                                <h3 class="portfolio-title">Event Photography</h3>
+                                <p class="portfolio-subtitle">Celebrations & special days</p>
+                                <span class="portfolio-cta">View Gallery →</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section">
+            <div class="container">
+                <h1 class="page-title reveal">Photography Services</h1>
+
+                <!-- Portrait Photography -->
+                <div class="pricing-category reveal reveal-delay-1">
+                    <h2>Portrait Photography</h2>
+                    <div class="pricing-cards">
+                        <div class="pricing-card reveal">
+                            <div class="card-header">
+                                <div class="card-title">Starter</div>
+                                <div class="card-price">Starts at $200</div>
+                                <div class="card-duration">30 minutes</div>
+                            </div>
+                            <ul class="card-features">
+                                <li><span class="icon included">✅</span> 20 professionally edited photos</li>
+                                <li><span class="icon included">✅</span> Natural retouch</li>
+                                <li><span class="icon included">✅</span> 1 location</li>
+                                <li><span class="icon included">✅</span> Online gallery delivery</li>
+                                <li><span class="icon disabled">✅</span> <span class="disabled">Album included</span></li>
+                                <li><span class="icon disabled">✅</span> <span class="disabled">Additional location</span></li>
+                            </ul>
+                            <a href="#contact" class="card-button">Book Now</a>
+                        </div>
+
+                        <div class="pricing-card popular reveal">
+                            <div class="popular-badge">Most Popular</div>
+                            <div class="card-header">
+                                <div class="card-title">Standard</div>
+                                <div class="card-price">Starts at $350</div>
+                                <div class="card-duration">60 minutes</div>
+                            </div>
+                            <ul class="card-features">
+                                <li><span class="icon included">✅</span> 40 professionally edited photos</li>
+                                <li><span class="icon included">✅</span> Advanced retouch</li>
+                                <li><span class="icon included">✅</span> Up to 2 locations</li>
+                                <li><span class="icon included">✅</span> Curated favorites gallery</li>
+                                <li><span class="icon included">✅</span> Print release for personal use</li>
+                                <li><span class="icon disabled">✅</span> <span class="disabled">Premium album</span></li>
+                            </ul>
+                            <a href="#contact" class="card-button">Book Now</a>
+                        </div>
+
+                        <div class="pricing-card reveal">
+                            <div class="card-header">
+                                <div class="card-title">Premium</div>
+                                <div class="card-price">Starts at $520</div>
+                                <div class="card-duration">90 minutes</div>
+                            </div>
+                            <ul class="card-features">
+                                <li><span class="icon included">✅</span> 70+ professionally edited photos</li>
+                                <li><span class="icon included">✅</span> Premium retouch</li>
+                                <li><span class="icon included">✅</span> Up to 3 locations</li>
+                                <li><span class="icon included">✅</span> Album included</li>
+                                <li><span class="icon included">✅</span> Rush delivery available</li>
+                                <li><span class="icon included">✅</span> Styling consultation</li>
+                            </ul>
+                            <a href="#contact" class="card-button">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Family Photography -->
+                <div class="pricing-category reveal reveal-delay-2">
+                    <h2>Family Photography</h2>
+                    <div class="pricing-cards">
+                        <div class="pricing-card reveal">
+                            <div class="card-header">
+                                <div class="card-title">Starter</div>
+                                <div class="card-price">from $250</div>
+                                <div class="card-duration">45 minutes</div>
+                            </div>
+                            <ul class="card-features">
+                                <li><span class="icon included">✅</span> 25 edited photos</li>
+                                <li><span class="icon included">✅</span> 1 location</li>
+                                <li><span class="icon included">✅</span> Posing help</li>
+                                <li><span class="icon included">✅</span> Online gallery</li>
+                                <li><span class="icon disabled">✅</span> <span class="disabled">Premium album</span></li>
+                                <li><span class="icon disabled">✅</span> <span class="disabled">Wardrobe guidance</span></li>
+                            </ul>
+                            <a href="#contact" class="card-button">Book Now</a>
+                        </div>
+
+                        <div class="pricing-card popular reveal">
+                            <div class="card-header">
+                                <div class="card-title">Standard</div>
+                                <div class="card-price">from $420</div>
+                                <div class="card-duration">75 minutes</div>
+                            </div>
+                            <ul class="card-features">
+                                <li><span class="icon included">✅</span> 50 edited photos</li>
+                                <li><span class="icon included">✅</span> 2 locations</li>
+                                <li><span class="icon included">✅</span> Wardrobe guidance</li>
+                                <li><span class="icon included">✅</span> Favorites gallery</li>
+                                <li><span class="icon included">✅</span> Print release</li>
+                                <li><span class="icon disabled">✅</span> <span class="disabled">Premium album</span></li>
+                            </ul>
+                            <a href="#contact" class="card-button">Book Now</a>
+                        </div>
+
+                        <div class="pricing-card reveal">
+                            <div class="card-header">
+                                <div class="card-title">Premium</div>
+                                <div class="card-price">from $650</div>
+                                <div class="card-duration">2 hours</div>
+                            </div>
+                            <ul class="card-features">
+                                <li><span class="icon included">✅</span> 80+ edited photos</li>
+                                <li><span class="icon included">✅</span> 2–3 locations</li>
+                                <li><span class="icon included">✅</span> Premium retouch</li>
+                                <li><span class="icon included">✅</span> Printed album</li>
+                                <li><span class="icon included">✅</span> Same-day sneak peek</li>
+                                <li><span class="icon included">✅</span> Extended family welcome</li>
+                            </ul>
+                            <a href="#contact" class="card-button">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Photography -->
+                <div class="pricing-category reveal reveal-delay-3">
+                    <h2>Event Photography</h2>
+                    <div class="pricing-cards">
+                        <div class="pricing-card reveal">
+                            <div class="card-header">
+                                <div class="card-title">Starter</div>
+                                <div class="card-price">from $400</div>
+                                <div class="card-duration">2 hours</div>
+                            </div>
+                            <ul class="card-features">
+                                <li><span class="icon included">✅</span> 80+ professionally edited photos</li>
+                                <li><span class="icon included">✅</span> Basic editing</li>
+                                <li><span class="icon included">✅</span> Online gallery</li>
+                                <li><span class="icon included">✅</span> Print release</li>
+                                <li><span class="icon disabled">✅</span> <span class="disabled">Highlight gallery</span></li>
+                                <li><span class="icon disabled">✅</span> <span class="disabled">Same-day preview</span></li>
+                            </ul>
+                            <a href="#contact" class="card-button">Book Now</a>
+                        </div>
+
+                        <div class="pricing-card popular reveal">
+                            <div class="card-header">
+                                <div class="card-title">Standard</div>
+                                <div class="card-price">from $750</div>
+                                <div class="card-duration">4 hours</div>
+                            </div>
+                            <ul class="card-features">
+                                <li><span class="icon included">✅</span> 160+ professionally edited photos</li>
+                                <li><span class="icon included">✅</span> Highlight selection</li>
+                                <li><span class="icon included">✅</span> Next-day preview</li>
+                                <li><span class="icon included">✅</span> Professional editing</li>
+                                <li><span class="icon included">✅</span> Multiple angles</li>
+                                <li><span class="icon disabled">✅</span> <span class="disabled">Premium rush delivery</span></li>
+                            </ul>
+                            <a href="#contact" class="card-button">Book Now</a>
+                        </div>
+
+                        <div class="pricing-card reveal">
+                            <div class="card-header">
+                                <div class="card-title">Premium</div>
+                                <div class="card-price">from $1,400</div>
+                                <div class="card-duration">8 hours</div>
+                            </div>
+                            <ul class="card-features">
+                                <li><span class="icon included">✅</span> 300+ professionally edited photos</li>
+                                <li><span class="icon included">✅</span> Premium retouch</li>
+                                <li><span class="icon included">✅</span> Highlight gallery in 48h</li>
+                                <li><span class="icon included">✅</span> Second photographer</li>
+                                <li><span class="icon included">✅</span> Custom USB + prints</li>
+                                <li><span class="icon included">✅</span> Unlimited locations</li>
+                            </ul>
+                            <a href="#contact" class="card-button">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin: 4rem 0;" class="reveal reveal-delay-3">
+                    <p style="margin-bottom: 2rem; color: #666; font-size: 1.1rem;">All packages include professional equipment, travel within San Diego County, and a private online gallery with print release.</p>
+                    <a href="#contact" class="btn">Get a Custom Quote</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <h1 class="page-title reveal">About Me</h1>
+
+                <div class="about-section">
+                    <div class="about-text reveal reveal-delay-1">
+                        <h2>Passionate About Capturing Moments</h2>
+                        <p>
+                            Based in San Diego, I've been photographing people and stories for over 8 years. What started as a hobby quickly became my full-time passion.
+                        </p>
+                        <p>
+                            I specialize in portraits and family sessions, focusing on natural, authentic images that reflect real emotions. From headshots to milestones, I aim to make every photo timeless and meaningful.
+                        </p>
+                        <p>
+                            Outside of work, I love exploring the coast, hiking, and spending time with family — all of which inspire the energy I bring to every shoot.
+                        </p>
+                    </div>
+                    <div class="about-image reveal reveal-delay-2">
+                        <img src="4fd445d0a7ad3d79497631bb5e03f06a.jpg" alt="Professional Photo of Sasha S" class="about-photo">
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin: 3rem 0;" class="reveal reveal-delay-3">
+                    <a href="#contact" class="btn">Let's Work Together</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <h1 class="page-title reveal">Get In Touch</h1>
+
+                <div style="text-align: center; margin-bottom: 3rem;" class="reveal reveal-delay-1">
+                    <p>Ready to book your session? I'd love to hear about your vision and discuss how we can bring it to life.</p>
+                </div>
+
+                <form class="contact-form reveal reveal-delay-2">
+                    <div class="form-group">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" placeholder="Tell me about your session ideas, preferred dates, and any specific requirements..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+
+                <div class="contact-links reveal reveal-delay-3">
+                    <a href="mailto:u31sasha@gmail.com">u31sasha@gmail.com</a>
+                    <a href="https://instagram.com/31ssl" target="_blank">@31ssl</a>
+                </div>
+
+                <div style="text-align: center; margin-top: 3rem; color: #666;" class="reveal reveal-delay-3">
+                    <p>Based in San Diego, CA</p>
+                    <p>Available for sessions throughout Southern California</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Sasha S Photos. All rights reserved. | San Diego, CA</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

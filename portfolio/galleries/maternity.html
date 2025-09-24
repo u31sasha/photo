@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maternity Photography - Sasha S Photos</title>
+    <link rel="stylesheet" href="../../style.css">
+    <style>
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-header h1 {
+            font-size: 2.5rem;
+            color: #2C2C2C;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Pinterest-style masonry grid */
+        .masonry-grid {
+            column-count: 4;
+            column-gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .masonry-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .masonry-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+
+        .masonry-item img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Different sizes for variety */
+        .masonry-item.small img { height: 200px; object-fit: cover; }
+        .masonry-item.medium img { height: 300px; object-fit: cover; }
+        .masonry-item.large img { height: 400px; object-fit: cover; }
+        .masonry-item.tall img { height: 500px; object-fit: cover; }
+
+        .item-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: end;
+        }
+
+        .masonry-item:hover .item-overlay {
+            opacity: 1;
+        }
+
+        .item-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-info p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Lightbox styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 2001;
+            background: rgba(0,0,0,0.5);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(0,0,0,0.8);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(0,0,0,0.8);
+        }
+
+        .lightbox-prev {
+            left: 30px;
+        }
+
+        .lightbox-next {
+            right: 30px;
+        }
+
+        .lightbox-counter {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 1.1rem;
+            background: rgba(0,0,0,0.5);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+
+        .back-button {
+            background: #6B8E5A;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            display: inline-block;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #5a7549;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive design */
+        @media (max-width: 1200px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+
+            .gallery-header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .masonry-grid {
+                column-count: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="../../index.html" class="logo">Sasha S Photos</a>
+            <ul class="nav-links">
+                <li><a href="../../index.html#home">Home</a></li>
+                <li><a href="../../index.html#portfolio">Portfolio</a></li>
+                <li><a href="../../index.html#services">Services</a></li>
+                <li><a href="../../index.html#about">About</a></li>
+                <li><a href="../../index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main style="padding-top: 120px;">
+        <div class="container">
+            <a href="../family.html" class="back-button">← Back to Family</a>
+
+            <div class="gallery-container">
+                <div class="gallery-header">
+                    <h1>Maternity Photography</h1>
+                    <p>Celebrating new life with elegant poses and beautiful moments. Click any image to view in full size.</p>
+                </div>
+
+                <div class="masonry-grid">
+                    <!-- Image 1 - Medium -->
+                    <div class="masonry-item medium" data-index="0">
+                        <img src="../../1f236b055074f50a5db7db201390ce54.jpg" alt="Maternity Portrait 1" loading="lazy">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <h3>Expecting Joy</h3>
+                                <p>Beautiful maternity portrait session</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image 2 - Large -->
+                    <div class="masonry-item large" data-index="1">
+                        <img src="../../d5667b4da865f7954d030ac4f44b8481.jpg" alt="Maternity Portrait 2" loading="lazy">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <h3>Gentle Moments</h3>
+                                <p>Soft and elegant maternity photography</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image 3 - Tall -->
+                    <div class="masonry-item tall" data-index="2">
+                        <img src="../../Z5hClZbqstJ996lH_SeptemberWeddinattheVillaBellezza-E+J-2243.jpg.avif" alt="Maternity Portrait 3" loading="lazy">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <h3>New Beginnings</h3>
+                                <p>Celebrating the journey to motherhood</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image 4 - Small -->
+                    <div class="masonry-item small" data-index="3">
+                        <img src="../../bc16ec6e3fd950b9bb8b6122e5da3035.jpg" alt="Maternity Portrait 4" loading="lazy">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <h3>Glowing Mother</h3>
+                                <p>Radiant maternity portrait photography</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image 5 - Large -->
+                    <div class="masonry-item large" data-index="4">
+                        <img src="../../020b04c52dad10281aa247c33ab07700.jpg" alt="Maternity Portrait 5" loading="lazy">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <h3>Precious Moments</h3>
+                                <p>Capturing the beauty of pregnancy</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image 6 - Medium -->
+                    <div class="masonry-item medium" data-index="5">
+                        <img src="../../1f236b055074f50a5db7db201390ce54.jpg" alt="Maternity Portrait 6" loading="lazy">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <h3>Maternal Glow</h3>
+                                <p>Elegant studio maternity session</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image 7 - Small -->
+                    <div class="masonry-item small" data-index="6">
+                        <img src="../../d5667b4da865f7954d030ac4f44b8481.jpg" alt="Maternity Portrait 7" loading="lazy">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <h3>Love & Life</h3>
+                                <p>Intimate maternity moments</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image 8 - Tall -->
+                    <div class="masonry-item tall" data-index="7">
+                        <img src="../../Z5hClZbqstJ996lH_SeptemberWeddinattheVillaBellezza-E+J-2243.jpg.avif" alt="Maternity Portrait 8" loading="lazy">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <h3>Baby Bump Beauty</h3>
+                                <p>Celebrating pregnancy milestones</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image 9 - Medium -->
+                    <div class="masonry-item medium" data-index="8">
+                        <img src="../../bc16ec6e3fd950b9bb8b6122e5da3035.jpg" alt="Maternity Portrait 9" loading="lazy">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <h3>Expecting Grace</h3>
+                                <p>Graceful maternity portraits</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image 10 - Large -->
+                    <div class="masonry-item large" data-index="9">
+                        <img src="../../020b04c52dad10281aa247c33ab07700.jpg" alt="Maternity Portrait 10" loading="lazy">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <h3>Mother to Be</h3>
+                                <p>Timeless maternity photography</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev">‹</button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext">›</button>
+        <div class="lightbox-content">
+            <img class="lightbox-image" id="lightboxImage" src="" alt="">
+        </div>
+        <div class="lightbox-counter">
+            <span id="lightboxCurrent">1</span> / <span id="lightboxTotal">10</span>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Sasha S Photos. All rights reserved. | San Diego, CA</p>
+        </div>
+    </footer>
+
+    <script>
+        // Gallery data
+        const galleryImages = [
+            { src: "../../1f236b055074f50a5db7db201390ce54.jpg", title: "Expecting Joy", description: "Beautiful maternity portrait session" },
+            { src: "../../d5667b4da865f7954d030ac4f44b8481.jpg", title: "Gentle Moments", description: "Soft and elegant maternity photography" },
+            { src: "../../Z5hClZbqstJ996lH_SeptemberWeddinattheVillaBellezza-E+J-2243.jpg.avif", title: "New Beginnings", description: "Celebrating the journey to motherhood" },
+            { src: "../../bc16ec6e3fd950b9bb8b6122e5da3035.jpg", title: "Glowing Mother", description: "Radiant maternity portrait photography" },
+            { src: "../../020b04c52dad10281aa247c33ab07700.jpg", title: "Precious Moments", description: "Capturing the beauty of pregnancy" },
+            { src: "../../1f236b055074f50a5db7db201390ce54.jpg", title: "Maternal Glow", description: "Elegant studio maternity session" },
+            { src: "../../d5667b4da865f7954d030ac4f44b8481.jpg", title: "Love & Life", description: "Intimate maternity moments" },
+            { src: "../../Z5hClZbqstJ996lH_SeptemberWeddinattheVillaBellezza-E+J-2243.jpg.avif", title: "Baby Bump Beauty", description: "Celebrating pregnancy milestones" },
+            { src: "../../bc16ec6e3fd950b9bb8b6122e5da3035.jpg", title: "Expecting Grace", description: "Graceful maternity portraits" },
+            { src: "../../020b04c52dad10281aa247c33ab07700.jpg", title: "Mother to Be", description: "Timeless maternity photography" }
+        ];
+
+        let currentImageIndex = 0;
+
+        // Elements
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+        const lightboxCurrent = document.getElementById('lightboxCurrent');
+        const lightboxTotal = document.getElementById('lightboxTotal');
+        const masonryItems = document.querySelectorAll('.masonry-item');
+
+        // Set total count
+        lightboxTotal.textContent = galleryImages.length;
+
+        // Open lightbox
+        function openLightbox(index) {
+            currentImageIndex = index;
+            updateLightbox();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close lightbox
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Update lightbox content
+        function updateLightbox() {
+            const image = galleryImages[currentImageIndex];
+            lightboxImage.src = image.src;
+            lightboxImage.alt = image.title;
+            lightboxCurrent.textContent = currentImageIndex + 1;
+        }
+
+        // Navigate lightbox
+        function navigateLightbox(direction) {
+            if (direction === 'prev' && currentImageIndex > 0) {
+                currentImageIndex--;
+            } else if (direction === 'next' && currentImageIndex < galleryImages.length - 1) {
+                currentImageIndex++;
+            }
+            updateLightbox();
+        }
+
+        // Event listeners
+        masonryItems.forEach((item) => {
+            item.addEventListener('click', () => {
+                const index = parseInt(item.getAttribute('data-index'));
+                openLightbox(index);
+            });
+        });
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxPrev.addEventListener('click', () => navigateLightbox('prev'));
+        lightboxNext.addEventListener('click', () => navigateLightbox('next'));
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('active')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') navigateLightbox('prev');
+                if (e.key === 'ArrowRight') navigateLightbox('next');
+            }
+        });
+
+        // Close lightbox on background click
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+    </script>
+    <script src="../../script.js"></script>
+</body>
+</html>

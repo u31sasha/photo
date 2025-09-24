@@ -1,0 +1,1666 @@
+/* FORCE Portrait Services to be horizontal on all screen sizes - for debugging */
+@media (max-width: 768px) {
+    html body #services .pricing-category:first-child .pricing-cards {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        gap: 1rem !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 0 1rem !important;
+    }
+
+    html body #services .pricing-category:first-child .pricing-card {
+        flex: 0 0 280px !important;
+        width: 280px !important;
+        min-width: 280px !important;
+        margin: 0 !important;
+        scroll-snap-align: center !important;
+    }
+
+    /* FORCE Family and Events to be horizontal too */
+    html body #services .pricing-category:nth-child(2) .pricing-cards,
+    html body #services .pricing-category:nth-child(3) .pricing-cards {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        gap: 1rem !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 0 1rem !important;
+    }
+
+    html body #services .pricing-category:nth-child(2) .pricing-card,
+    html body #services .pricing-category:nth-child(3) .pricing-card {
+        flex: 0 0 280px !important;
+        width: 280px !important;
+        min-width: 280px !important;
+        margin: 0 !important;
+        scroll-snap-align: center !important;
+    }
+}
+
+/* Mobile-only styles - completely independent from desktop */
+/* This file contains styles that will ONLY apply to mobile devices */
+
+/* Mobile Navigation */
+@media (max-width: 768px) {
+    /* Mobile Logo - smaller size */
+    .logo {
+        font-size: 1.1rem !important;
+        font-weight: 600;
+    }
+
+    /* Mobile Header adjustments */
+    header {
+        padding: 0.8rem 1rem;
+    }
+
+    /* Navigation container */
+    nav {
+        flex-direction: column;
+        gap: 0.8rem;
+        align-items: center;
+    }
+
+    /* Navigation links in 2 rows */
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.4rem 0.6rem;
+        margin-top: 0.5rem;
+    }
+
+    .nav-links a {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.2px;
+        border-radius: 18px;
+        transition: all 0.3s ease;
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(107, 142, 90, 0.2);
+    }
+
+    /* Mobile navigation animations */
+    .nav-links a:hover,
+    .nav-links a:active {
+        background: #6B8E5A;
+        color: white;
+        transform: scale(1.05);
+        border-color: #6B8E5A;
+    }
+
+    /* Active section highlighting */
+    .nav-links a.active {
+        background: #6B8E5A !important;
+        color: white !important;
+        border-color: #5A7A4A;
+        font-weight: 600;
+    }
+
+    /* Hide About on mobile to save space */
+    .nav-links a[href="#about"] {
+        display: none;
+    }
+}
+
+    /* Mobile Hero Section - COMPLETELY REDESIGNED FOR PHONE */
+    .hero {
+        padding: 2rem 0 3rem;
+        text-align: center;
+    }
+
+    .hero-slider {
+        height: 280px;
+        max-width: 95%;
+        margin: 0 auto;
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Mobile slider arrows - larger and more touch-friendly */
+    .slider-arrow {
+        width: 44px;
+        height: 44px;
+        font-size: 1.2rem;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .slider-arrow:hover,
+    .slider-arrow:active {
+        background: rgba(0, 0, 0, 0.8);
+        transform: translateY(-50%) scale(1.1);
+    }
+
+    .slider-arrow-prev {
+        left: 8px;
+    }
+
+    .slider-arrow-next {
+        right: 8px;
+    }
+
+    /* Mobile slider dots - bigger for easier tapping */
+    .slider-dots {
+        bottom: 12px;
+        gap: 12px;
+    }
+
+    .slider-dot {
+        width: 14px;
+        height: 14px;
+        border: 3px solid white;
+        background: rgba(255, 255, 255, 0.7);
+    }
+
+    .slider-dot:hover,
+    .slider-dot.active {
+        background: #6B8E5A;
+        border-color: #6B8E5A;
+        transform: scale(1.3);
+    }
+
+    /* Mobile hero content - optimized typography */
+    .hero-content {
+        margin-top: 2.5rem;
+        padding: 0 1rem;
+        max-width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: 1.8rem;
+        line-height: 1.25;
+        margin-bottom: 1rem;
+        color: #2C2C2C;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+        line-height: 1.5;
+        margin-bottom: 2rem;
+        color: #666;
+        max-width: 300px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Mobile CTA section */
+    .hero-cta {
+        margin: 2rem auto 0;
+    }
+
+    .btn-large {
+        font-size: 1rem;
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 20px rgba(107, 142, 90, 0.4);
+        transition: all 0.3s ease;
+    }
+
+    .btn-large:hover,
+    .btn-large:active {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 25px rgba(107, 142, 90, 0.5);
+    }
+
+    .cta-subtitle {
+        margin-top: 0.75rem;
+        font-size: 0.85rem;
+        color: #888;
+        font-style: italic;
+    }
+
+    /* Mobile Typography - optimized for readability */
+    .page-title {
+        font-size: 1.75rem;
+        line-height: 1.25;
+        margin: 1.5rem 0;
+        padding: 0 1rem;
+        text-align: center;
+        color: #2C2C2C;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+    }
+
+    /* Mobile section spacing */
+    .section {
+        padding: 2.5rem 0;
+        min-height: auto;
+    }
+
+    .section:first-child {
+        padding-top: 3rem;
+    }
+
+    /* Mobile container with better padding */
+    .container {
+        padding: 0 1rem;
+        max-width: 100%;
+    }
+
+    /* Mobile text improvements */
+    h2 {
+        font-size: 1.4rem !important;
+        line-height: 1.3;
+        margin-bottom: 1rem;
+    }
+
+    p {
+        font-size: 0.95rem !important;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+
+    /* Mobile buttons - touch-optimized */
+    .btn {
+        min-height: 44px;
+        padding: 0.75rem 1.5rem;
+        font-size: 0.95rem;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        touch-action: manipulation;
+        transition: all 0.2s ease;
+    }
+
+    .btn:hover,
+    .btn:active {
+        transform: translateY(-2px);
+    }
+
+    .btn-large {
+        min-height: 48px;
+        font-size: 1rem;
+        padding: 1rem 2rem;
+        border-radius: 12px;
+    }
+
+    /* Mobile Slider Controls */
+    .slider-arrow {
+        width: 28px;
+        height: 28px;
+        font-size: 0.8rem;
+    }
+
+    .slider-arrow-prev {
+        left: 10px;
+    }
+
+    .slider-arrow-next {
+        right: 10px;
+    }
+
+    .slider-dots {
+        bottom: 15px;
+        gap: 8px;
+    }
+
+    .slider-dot {
+        width: 10px;
+        height: 10px;
+    }
+
+    /* Mobile About Section */
+    .about-section {
+        grid-template-columns: 1fr;
+    }
+
+    /* Mobile Container */
+    .container {
+        padding: 0 1rem;
+    }
+
+    /* Mobile Section Spacing */
+    .section {
+        min-height: auto;
+        padding: 3rem 0;
+    }
+
+    /* OVERRIDE: Force portrait cards to be horizontal even with these general styles */
+    #services .pricing-category:first-of-type .pricing-cards {
+        flex-direction: row !important;
+        align-items: stretch !important;
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
+    }
+
+    /* Mobile Pricing Cards - general styles (NOT applied to portraits due to stronger selectors above) */
+    .pricing-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .pricing-card {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .pricing-card.popular {
+        transform: none;
+        margin: 1rem 0;
+    }
+
+    .pricing-card.popular:hover {
+        transform: translateY(-8px);
+    }
+
+    /* Mobile Offers Grid - HORIZONTAL LAYOUT */
+    .offers-grid {
+        display: flex;
+        overflow-x: auto;
+        gap: 1rem;
+        margin: 1.5rem 0;
+        padding: 0 0.5rem;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .offer-card {
+        flex: 0 0 280px; /* Fixed width for horizontal scrolling */
+        padding: 1.5rem;
+        min-height: 350px;
+        scroll-snap-align: center;
+        border-radius: 12px;
+    }
+
+    /* Compact mobile offer card content */
+    .offer-title {
+        font-size: 1.4rem !important;
+        margin-bottom: 0.8rem;
+        line-height: 1.2;
+    }
+
+    .offer-description {
+        font-size: 0.9rem !important;
+        line-height: 1.4;
+        margin-bottom: 1.2rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .offer-price {
+        font-size: 1rem !important;
+        padding: 0.5rem 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .offer-buttons {
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: auto;
+    }
+
+    .btn-secondary,
+    .offer-buttons .btn {
+        width: 100%;
+        font-size: 0.8rem;
+        padding: 0.6rem 1rem;
+        border-radius: 6px;
+    }
+
+    /* Mobile offers section adjustments */
+    .offers-section {
+        padding: 3rem 0;
+    }
+
+    .offers-section .page-title {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Add scroll indicator for mobile */
+    .offers-grid::after {
+        content: "";
+        flex: 0 0 1px;
+    }
+
+    /* Hide scrollbar but keep functionality */
+    .offers-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .offers-grid {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    /* Mobile Portfolio Navigation */
+    .portfolio-nav {
+        margin: 1.5rem 0;
+    }
+
+    .portfolio-nav a {
+        margin: 0.25rem 0.5rem;
+        padding: 0.6rem 1.4rem;
+        font-size: 0.9rem;
+    }
+
+    .portfolio-nav a:hover {
+        transform: translateY(-2px) scale(1.03);
+    }
+
+    /* Mobile Portfolio Cards */
+    .portfolio-overlay {
+        padding: 1.5rem;
+    }
+
+    .portfolio-content {
+        max-width: 240px;
+    }
+
+    .portfolio-title {
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .portfolio-subtitle {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .portfolio-cta {
+        font-size: 0.8rem;
+        padding: 0.5rem 1rem;
+    }
+}
+
+/* Mobile-specific styles for even smaller screens */
+@media (max-width: 480px) {
+    header {
+        padding: 0.8rem 1.5rem;
+    }
+
+    .nav-links {
+        gap: 0.5rem;
+    }
+
+    .nav-links a {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.85rem;
+        border-radius: 20px;
+    }
+
+    .logo {
+        font-size: 1.3rem;
+    }
+
+    /* Mobile-only hero adjustments */
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    /* Mobile-only button styles */
+    .btn-large {
+        font-size: 1rem;
+        padding: 0.8rem 2rem;
+    }
+}
+
+/* Mobile-specific animations and interactions */
+@media (max-width: 768px) {
+    /* Simplified animations for mobile */
+    .portfolio-item {
+        transition: transform 0.2s ease;
+    }
+
+    .portfolio-item:hover {
+        transform: translateY(-3px) scale(1.01);
+    }
+
+    /* Touch-friendly interactions */
+    .slider-arrow {
+        touch-action: manipulation;
+    }
+
+    .portfolio-nav a {
+        touch-action: manipulation;
+    }
+
+    .btn {
+        touch-action: manipulation;
+    }
+
+    /* Mobile-specific navigation (hamburger menu) */
+    .mobile-nav-toggle {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        padding: 0.5rem;
+        color: #2C2C2C;
+    }
+
+    .nav-links.mobile-hidden {
+        display: none;
+    }
+
+    /* Mobile-specific hero layout */
+    .hero-content {
+        text-align: center;
+        padding: 2rem 1rem;
+    }
+
+    /* Mobile-specific grid layouts */
+    .grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        margin: 2rem 0;
+    }
+
+    /* Mobile Portfolio Section - REDESIGNED */
+    #portfolio {
+        padding: 2rem 0;
+    }
+
+    #portfolio .page-title {
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Mobile Portfolio Items - LARGER AND TOUCH-FRIENDLY */
+    .portfolio-item {
+        position: relative;
+        height: 250px;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        background-size: cover !important;
+        background-position: center !important;
+    }
+
+    .portfolio-item:active {
+        transform: scale(0.98);
+    }
+
+    /* Mobile Portfolio Overlay - ALWAYS VISIBLE */
+    .portfolio-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0,0,0,0.7));
+        color: white;
+        padding: 1.5rem;
+        opacity: 1 !important; /* Always visible on mobile */
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        height: 100%;
+        box-sizing: border-box;
+    }
+
+    .portfolio-content {
+        max-width: 100%;
+        transform: none !important;
+        margin-bottom: auto;
+        margin-top: auto;
+    }
+
+    .portfolio-title {
+        font-size: 1.3rem !important;
+        margin-bottom: 0.5rem !important;
+        font-weight: 600;
+        text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    }
+
+    .portfolio-subtitle {
+        font-size: 0.9rem !important;
+        margin-bottom: 1rem !important;
+        opacity: 1 !important;
+        transform: none !important;
+        text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+    }
+
+    .portfolio-cta {
+        background: rgba(255,255,255,0.95) !important;
+        color: #6B8E5A !important;
+        padding: 0.7rem 1.2rem !important;
+        border-radius: 8px !important;
+        font-size: 0.85rem !important;
+        font-weight: 500;
+        opacity: 1 !important;
+        transform: none !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        align-self: flex-start;
+    }
+
+    /* Mobile Services Grid - keep the horizontal scroll we already created */
+    .offers-grid {
+        display: flex;
+        overflow-x: auto;
+        gap: 1rem;
+        margin: 1.5rem 0;
+        padding: 0 0.5rem;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    /* Mobile-specific form styling */
+    .contact-form {
+        padding: 0 1rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        padding: 1rem;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+
+    /* Mobile-specific gallery modal */
+    .gallery-modal {
+        padding: 1rem;
+    }
+
+    .gallery-modal-content {
+        padding: 1.5rem;
+        max-width: 95vw;
+        max-height: 90vh;
+    }
+
+    .gallery-images {
+        max-width: 90vw;
+        max-height: 50vh;
+    }
+
+    .gallery-nav {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+
+    /* Mobile-specific pricing adjustments - general (overridden by specific styles above) */
+    .pricing-cards {
+        gap: 1rem;
+    }
+
+    .pricing-card {
+        margin: 0.5rem 0;
+        min-height: auto;
+    }
+
+    /* Mobile-specific footer */
+    footer {
+        padding: 2rem 1rem;
+        text-align: center;
+    }
+
+    footer p {
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+
+    /* Mobile-specific section spacing */
+    .section {
+        padding: 2rem 0;
+    }
+
+    .section:first-child {
+        padding-top: 4rem;
+    }
+
+    /* Mobile-specific scrolling improvements */
+    html {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Mobile-specific performance optimizations */
+    * {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Mobile-specific About section */
+    .about-section {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+    }
+
+    .about-photo {
+        width: 70%;
+        max-width: 280px;
+        margin: 0 auto;
+    }
+
+    .about-text h2 {
+        font-size: 1.5rem !important;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    .about-text p {
+        text-align: center;
+        max-width: 320px;
+        margin: 0 auto 1.2rem;
+    }
+
+    /* Mobile Contact section */
+    .contact-form {
+        max-width: 100%;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        font-size: 16px; /* Prevents zoom on iOS */
+        padding: 1rem;
+        border-radius: 8px;
+    }
+
+    /* Mobile footer */
+    footer {
+        padding: 2rem 1rem;
+        text-align: center;
+    }
+
+    footer p {
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    /* Mobile-specific performance optimizations */
+    * {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+
+    input, textarea {
+        -webkit-user-select: text;
+        user-select: text;
+    }
+
+    /* Smooth scrolling for mobile */
+    html {
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+    }
+
+    /* Remove hover effects on touch devices */
+    @media (hover: none) {
+        .portfolio-item:hover {
+            transform: none;
+        }
+
+        .portfolio-nav a:hover {
+            transform: none;
+            background-color: #f8f9fa;
+        }
+
+        .btn:hover {
+            transform: none;
+        }
+
+        .offer-card:hover {
+            transform: none;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.8);
+            color: #2C2C2C;
+            transform: none;
+        }
+    }
+
+    /* Touch feedback for interactive elements */
+    .portfolio-item:active,
+    .btn:active,
+    .portfolio-nav a:active,
+    .nav-links a:active {
+        opacity: 0.8;
+    }
+
+    /* Mobile Portfolio Preview Cards - moved to grid section below */
+
+    .portfolio-preview:active {
+        transform: scale(0.98);
+    }
+
+    /* Portfolio page specific adjustments */
+    .portfolio-bg-portraits,
+    .portfolio-bg-family,
+    .portfolio-bg-events {
+        padding-top: 100px; /* Account for fixed header */
+    }
+
+    /* Portfolio page navigation - same as main page - STRONGER SELECTORS */
+    .portfolio-bg-portraits header nav,
+    .portfolio-bg-family header nav,
+    .portfolio-bg-events header nav,
+    body.portfolio-bg-portraits nav,
+    body.portfolio-bg-family nav,
+    body.portfolio-bg-events nav {
+        flex-direction: column !important;
+        gap: 0.8rem !important;
+        align-items: center !important;
+        display: flex !important;
+    }
+
+    .portfolio-bg-portraits header .nav-links,
+    .portfolio-bg-family header .nav-links,
+    .portfolio-bg-events header .nav-links,
+    body.portfolio-bg-portraits .nav-links,
+    body.portfolio-bg-family .nav-links,
+    body.portfolio-bg-events .nav-links {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        grid-template-rows: 1fr 1fr !important;
+        gap: 0.5rem !important;
+        margin-top: 0.5rem !important;
+        list-style: none !important;
+        width: 100% !important;
+        max-width: 280px !important;
+        justify-items: center !important;
+    }
+
+    .portfolio-bg-portraits header .nav-links a,
+    .portfolio-bg-family header .nav-links a,
+    .portfolio-bg-events header .nav-links a,
+    body.portfolio-bg-portraits .nav-links a,
+    body.portfolio-bg-family .nav-links a,
+    body.portfolio-bg-events .nav-links a {
+        padding: 0.4rem 0.8rem !important;
+        font-size: 0.85rem !important;
+        letter-spacing: 0.2px !important;
+        border-radius: 18px !important;
+        transition: all 0.3s ease !important;
+        background: rgba(255, 255, 255, 0.8) !important;
+        border: 1px solid rgba(107, 142, 90, 0.2) !important;
+        text-decoration: none !important;
+        color: #2C2C2C !important;
+    }
+
+    .portfolio-bg-portraits header .nav-links a:hover,
+    .portfolio-bg-portraits header .nav-links a:active,
+    .portfolio-bg-family header .nav-links a:hover,
+    .portfolio-bg-family header .nav-links a:active,
+    .portfolio-bg-events header .nav-links a:hover,
+    .portfolio-bg-events header .nav-links a:active,
+    body.portfolio-bg-portraits .nav-links a:hover,
+    body.portfolio-bg-portraits .nav-links a:active,
+    body.portfolio-bg-family .nav-links a:hover,
+    body.portfolio-bg-family .nav-links a:active,
+    body.portfolio-bg-events .nav-links a:hover,
+    body.portfolio-bg-events .nav-links a:active {
+        background: #6B8E5A !important;
+        color: white !important;
+        transform: scale(1.05) !important;
+        border-color: #6B8E5A !important;
+    }
+
+    /* Hide About on portfolio pages too - STRONGER SELECTORS */
+    .portfolio-bg-portraits header .nav-links a[href*="#about"],
+    .portfolio-bg-family header .nav-links a[href*="#about"],
+    .portfolio-bg-events header .nav-links a[href*="#about"],
+    body.portfolio-bg-portraits .nav-links a[href*="#about"],
+    body.portfolio-bg-family .nav-links a[href*="#about"],
+    body.portfolio-bg-events .nav-links a[href*="#about"],
+    .portfolio-bg-portraits .nav-links a[href*="about"],
+    .portfolio-bg-family .nav-links a[href*="about"],
+    .portfolio-bg-events .nav-links a[href*="about"] {
+        display: none !important;
+    }
+
+    .category-description {
+        text-align: center;
+        margin: 1rem 0 2rem;
+        padding: 0 1rem;
+    }
+
+    .category-description p {
+        font-size: 1rem !important;
+        color: #666;
+        font-style: italic;
+        line-height: 1.5;
+    }
+
+/* MOBILE PORTRAIT SERVICES - 3 cards in one line on main page */
+@media (max-width: 768px) {
+    /* Portrait Photography section - FORCE horizontal row layout */
+    #services .pricing-category:first-of-type .pricing-cards,
+    .section .pricing-category:first-of-type .pricing-cards {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        gap: 1rem !important;
+        margin: 1.5rem 0 !important;
+        padding: 0 1rem 1rem 1rem !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+    }
+
+    /* Hide scrollbar completely */
+    #services .pricing-category:first-of-type .pricing-cards::-webkit-scrollbar,
+    .section .pricing-category:first-of-type .pricing-cards::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    /* Portrait pricing cards - FORCE horizontal layout with strong selectors */
+    #services .pricing-category:first-of-type .pricing-card,
+    .section .pricing-category:first-of-type .pricing-card {
+        flex: 0 0 280px !important; /* Fixed width like offer cards */
+        width: 280px !important;
+        min-width: 280px !important;
+        max-width: 280px !important;
+        margin: 0 !important;
+        scroll-snap-align: center !important;
+        border-radius: 16px !important;
+        padding: 1.5rem !important;
+        background: #FFFFFF !important;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1) !important;
+        min-height: 400px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        position: relative !important;
+        border: 2px solid transparent !important;
+        transition: all 0.3s ease !important;
+    }
+
+    /* Portrait Popular card - remove all special styling for consistent design */
+    #services .pricing-category:first-of-type .pricing-card.popular,
+    .section .pricing-category:first-of-type .pricing-card.popular {
+        border-color: transparent !important; /* Remove green border */
+        transform: none !important;
+        z-index: 1 !important;
+        padding: 1.5rem !important; /* Normal padding like other cards */
+        border: 2px solid transparent !important; /* Same as other cards */
+    }
+
+    /* Hide Most Popular badge in portraits for consistent design */
+    #services .pricing-category:first-of-type .pricing-card.popular .popular-badge,
+    .section .pricing-category:first-of-type .pricing-card.popular .popular-badge {
+        display: none !important;
+    }
+
+    /* Card header styling */
+    .pricing-category:first-of-type .pricing-card .card-header {
+        text-align: center !important;
+        margin-bottom: 1.2rem !important;
+        padding: 0 !important;
+    }
+
+    .pricing-category:first-of-type .pricing-card .card-title {
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 1.3rem !important;
+        font-weight: 600 !important;
+        color: #2C2C2C !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .pricing-category:first-of-type .pricing-card .card-price {
+        font-size: 1.1rem !important;
+        color: #6B8E5A !important;
+        font-weight: 700 !important;
+        margin-bottom: 0.3rem !important;
+    }
+
+    .pricing-category:first-of-type .pricing-card .card-duration {
+        font-size: 0.9rem !important;
+        color: #888 !important;
+        font-style: italic !important;
+    }
+
+    /* Features list styling */
+    .pricing-category:first-of-type .pricing-card .card-features {
+        list-style: none !important;
+        padding: 0 !important;
+        margin: 1rem 0 !important;
+        flex-grow: 1 !important;
+    }
+
+    .pricing-category:first-of-type .pricing-card .card-features li {
+        display: flex !important;
+        align-items: center !important;
+        margin-bottom: 0.6rem !important;
+        padding: 0 !important;
+        font-size: 0.85rem !important;
+        line-height: 1.4 !important;
+    }
+
+    .pricing-category:first-of-type .pricing-card .card-features li .icon {
+        margin-right: 0.5rem !important;
+        font-size: 0.8rem !important;
+        width: 16px !important;
+        text-align: center !important;
+    }
+
+    .pricing-category:first-of-type .pricing-card .card-features li.disabled,
+    .pricing-category:first-of-type .pricing-card .card-features li .disabled {
+        color: #ccc !important;
+    }
+
+    /* Button styling */
+    .pricing-category:first-of-type .pricing-card .card-button {
+        background: #6B8E5A !important;
+        color: white !important;
+        padding: 0.8rem 1.5rem !important;
+        border-radius: 8px !important;
+        text-decoration: none !important;
+        font-weight: 600 !important;
+        text-align: center !important;
+        transition: all 0.3s ease !important;
+        margin-top: auto !important;
+        display: block !important;
+        font-size: 0.9rem !important;
+    }
+
+    .pricing-category:first-of-type .pricing-card .card-button:hover,
+    .pricing-category:first-of-type .pricing-card .card-button:active {
+        background: #5A7A4A !important;
+        transform: translateY(-2px) !important;
+    }
+
+    /* Add visual indicator for horizontal scroll */
+    .pricing-category:first-of-type .pricing-cards::after {
+        content: "" !important;
+        flex: 0 0 1px !important;
+    }
+
+    /* Family and Events sections - SAME horizontal swipe style as portraits */
+    #services .pricing-category:nth-of-type(2) .pricing-cards,
+    #services .pricing-category:nth-of-type(3) .pricing-cards,
+    .section .pricing-category:nth-of-type(2) .pricing-cards,
+    .section .pricing-category:nth-of-type(3) .pricing-cards {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        gap: 1rem !important;
+        margin: 1.5rem 0 !important;
+        padding: 0 1rem 1rem 1rem !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+    }
+
+    /* Hide scrollbar for Family and Events */
+    #services .pricing-category:nth-of-type(2) .pricing-cards::-webkit-scrollbar,
+    #services .pricing-category:nth-of-type(3) .pricing-cards::-webkit-scrollbar,
+    .section .pricing-category:nth-of-type(2) .pricing-cards::-webkit-scrollbar,
+    .section .pricing-category:nth-of-type(3) .pricing-cards::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    /* Family and Events cards - same style as portraits */
+    #services .pricing-category:nth-of-type(2) .pricing-card,
+    #services .pricing-category:nth-of-type(3) .pricing-card,
+    .section .pricing-category:nth-of-type(2) .pricing-card,
+    .section .pricing-category:nth-of-type(3) .pricing-card {
+        flex: 0 0 280px !important;
+        width: 280px !important;
+        min-width: 280px !important;
+        max-width: 280px !important;
+        margin: 0 !important;
+        scroll-snap-align: center !important;
+        border-radius: 16px !important;
+        padding: 1.5rem !important;
+        background: #FFFFFF !important;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1) !important;
+        min-height: 400px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        position: relative !important;
+        border: 2px solid transparent !important;
+        transition: all 0.3s ease !important;
+    }
+
+    /* Apply all the same styling to Family and Events cards */
+    #services .pricing-category:nth-of-type(2) .pricing-card .card-header,
+    #services .pricing-category:nth-of-type(3) .pricing-card .card-header,
+    .section .pricing-category:nth-of-type(2) .pricing-card .card-header,
+    .section .pricing-category:nth-of-type(3) .pricing-card .card-header {
+        text-align: center !important;
+        margin-bottom: 1.2rem !important;
+        padding: 0 !important;
+    }
+
+    #services .pricing-category:nth-of-type(2) .pricing-card .card-title,
+    #services .pricing-category:nth-of-type(3) .pricing-card .card-title,
+    .section .pricing-category:nth-of-type(2) .pricing-card .card-title,
+    .section .pricing-category:nth-of-type(3) .pricing-card .card-title {
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 1.3rem !important;
+        font-weight: 600 !important;
+        color: #2C2C2C !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    #services .pricing-category:nth-of-type(2) .pricing-card .card-price,
+    #services .pricing-category:nth-of-type(3) .pricing-card .card-price,
+    .section .pricing-category:nth-of-type(2) .pricing-card .card-price,
+    .section .pricing-category:nth-of-type(3) .pricing-card .card-price {
+        font-size: 1.1rem !important;
+        color: #6B8E5A !important;
+        font-weight: 700 !important;
+        margin-bottom: 0.3rem !important;
+    }
+
+    #services .pricing-category:nth-of-type(2) .pricing-card .card-duration,
+    #services .pricing-category:nth-of-type(3) .pricing-card .card-duration,
+    .section .pricing-category:nth-of-type(2) .pricing-card .card-duration,
+    .section .pricing-category:nth-of-type(3) .pricing-card .card-duration {
+        font-size: 0.9rem !important;
+        color: #888 !important;
+        font-style: italic !important;
+    }
+
+    #services .pricing-category:nth-of-type(2) .pricing-card .card-features,
+    #services .pricing-category:nth-of-type(3) .pricing-card .card-features,
+    .section .pricing-category:nth-of-type(2) .pricing-card .card-features,
+    .section .pricing-category:nth-of-type(3) .pricing-card .card-features {
+        list-style: none !important;
+        padding: 0 !important;
+        margin: 1rem 0 !important;
+        flex-grow: 1 !important;
+    }
+
+    #services .pricing-category:nth-of-type(2) .pricing-card .card-features li,
+    #services .pricing-category:nth-of-type(3) .pricing-card .card-features li,
+    .section .pricing-category:nth-of-type(2) .pricing-card .card-features li,
+    .section .pricing-category:nth-of-type(3) .pricing-card .card-features li {
+        display: flex !important;
+        align-items: center !important;
+        margin-bottom: 0.6rem !important;
+        padding: 0 !important;
+        font-size: 0.85rem !important;
+        line-height: 1.4 !important;
+    }
+
+    #services .pricing-category:nth-of-type(2) .pricing-card .card-features li .icon,
+    #services .pricing-category:nth-of-type(3) .pricing-card .card-features li .icon,
+    .section .pricing-category:nth-of-type(2) .pricing-card .card-features li .icon,
+    .section .pricing-category:nth-of-type(3) .pricing-card .card-features li .icon {
+        margin-right: 0.5rem !important;
+        font-size: 0.8rem !important;
+        width: 16px !important;
+        text-align: center !important;
+    }
+
+    #services .pricing-category:nth-of-type(2) .pricing-card .card-button,
+    #services .pricing-category:nth-of-type(3) .pricing-card .card-button,
+    .section .pricing-category:nth-of-type(2) .pricing-card .card-button,
+    .section .pricing-category:nth-of-type(3) .pricing-card .card-button {
+        background: #6B8E5A !important;
+        color: white !important;
+        padding: 0.8rem 1.5rem !important;
+        border-radius: 8px !important;
+        text-decoration: none !important;
+        font-weight: 600 !important;
+        text-align: center !important;
+        transition: all 0.3s ease !important;
+        margin-top: auto !important;
+        display: block !important;
+        font-size: 0.9rem !important;
+    }
+
+    /* Portfolio grid styles */
+    .portfolio-bg-portraits .grid {
+        display: flex !important;
+        flex-direction: row !important;
+        overflow-x: visible !important;
+        overflow-y: hidden !important;
+        gap: 0.4rem !important;
+        margin: 1.5rem 0 !important;
+        padding: 0 0.5rem !important;
+        justify-content: space-between !important;
+        flex-wrap: nowrap !important;
+    }
+
+    .portfolio-bg-portraits .grid .portfolio-item {
+        flex: 1 1 calc(33.33% - 0.3rem) !important;
+        width: calc(33.33% - 0.3rem) !important;
+        max-width: calc(33.33% - 0.3rem) !important;
+        min-width: 0 !important;
+        border-radius: 12px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.5rem !important;
+        height: auto !important;
+        min-height: auto !important;
+        max-height: none !important;
+    }
+
+    .portfolio-bg-portraits .grid .portfolio-item .portfolio-preview {
+        height: 180px !important;
+        min-height: 180px !important;
+        max-height: 180px !important;
+        border-radius: 12px !important;
+        position: relative !important;
+        overflow: hidden !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15) !important;
+        flex-shrink: 0 !important;
+    }
+
+    .portfolio-bg-portraits .grid .portfolio-item .portfolio-preview img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center !important;
+    }
+
+    .portfolio-bg-portraits .grid .portfolio-item .portfolio-preview .portfolio-overlay {
+        display: none !important;
+    }
+
+    .portfolio-bg-portraits .grid .portfolio-item .portfolio-info {
+        text-align: center !important;
+        padding: 0 0.2rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 0.3rem !important;
+    }
+
+    .portfolio-bg-portraits .grid .portfolio-item .portfolio-info h3 {
+        font-size: 0.9rem !important;
+        margin: 0 !important;
+        font-weight: 500 !important;
+        color: #333 !important;
+        font-family: 'Poppins', sans-serif !important;
+        letter-spacing: 0.2px !important;
+        line-height: 1.2 !important;
+    }
+
+    .portfolio-bg-portraits .grid .portfolio-item .portfolio-info p {
+        display: none !important;
+    }
+
+    .portfolio-bg-portraits .grid .portfolio-item .portfolio-info .view-gallery-btn {
+        display: inline-block !important;
+        background: #6B8E5A !important;
+        color: white !important;
+        padding: 0.3rem 0.6rem !important;
+        border-radius: 14px !important;
+        font-size: 0.65rem !important;
+        font-weight: 500 !important;
+        text-decoration: none !important;
+        transition: all 0.3s ease !important;
+        border: none !important;
+        cursor: pointer !important;
+        font-family: 'Poppins', sans-serif !important;
+        letter-spacing: 0.1px !important;
+        margin-top: 0 !important;
+        min-height: 28px !important;
+        line-height: 1.2 !important;
+    }
+
+    .portfolio-bg-portraits .grid .portfolio-item .portfolio-info .view-gallery-btn:active {
+        background: #5a7449 !important;
+        transform: scale(0.96) !important;
+    }
+}
+
+    /* MOBILE PORTFOLIO CARDS - FAMILY/EVENTS: horizontal scroll (inside media query) */
+
+    /* Family and Events - keep horizontal scroll */
+    .portfolio-bg-family .grid,
+    .portfolio-bg-events .grid {
+        display: flex !important;
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        gap: 1rem !important;
+        margin: 1.5rem 0 !important;
+        padding: 0 0.5rem 1rem 0.5rem !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+    }
+
+    /* Other grid containers - keep original horizontal scroll */
+    .container .grid,
+    main .grid {
+        display: flex !important;
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        gap: 1rem !important;
+        margin: 1.5rem 0 !important;
+        padding: 0 0.5rem 1rem 0.5rem !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+        grid-template-columns: none !important;
+    }
+
+    .container .grid::-webkit-scrollbar,
+    main .grid::-webkit-scrollbar,
+    .portfolio-bg-family .grid::-webkit-scrollbar,
+    .portfolio-bg-events .grid::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    /* Portrait cards - styles moved outside media query */
+
+    /* Family and Events cards - keep original size for scrolling */
+    .portfolio-bg-family .grid .portfolio-item,
+    .portfolio-bg-events .grid .portfolio-item {
+        flex: 0 0 300px !important;
+        width: 300px !important;
+        border-radius: 16px !important;
+        scroll-snap-align: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.8rem !important;
+        height: auto !important;
+        min-height: auto !important;
+        max-height: none !important;
+    }
+
+    /* Other grid portfolio items - keep original size */
+    .container .grid .portfolio-item,
+    main .grid .portfolio-item {
+        flex: 0 0 300px !important;
+        width: 300px !important;
+        border-radius: 16px !important;
+        scroll-snap-align: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.8rem !important;
+        height: auto !important;
+        min-height: auto !important;
+        max-height: none !important;
+    }
+
+    /* Portrait image cards - styles moved outside media query */
+
+    /* Family and Events image cards - keep larger size for scrolling */
+    .portfolio-bg-family .grid .portfolio-item .portfolio-preview,
+    .portfolio-bg-events .grid .portfolio-item .portfolio-preview {
+        height: 280px !important;
+        min-height: 280px !important;
+        max-height: 280px !important;
+        border-radius: 16px !important;
+        position: relative !important;
+        overflow: hidden !important;
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15) !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* Other image cards - keep original size */
+    .container .grid .portfolio-item .portfolio-preview,
+    main .grid .portfolio-item .portfolio-preview {
+        height: 280px !important;
+        min-height: 280px !important;
+        max-height: 280px !important;
+        border-radius: 16px !important;
+        position: relative !important;
+        overflow: hidden !important;
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15) !important;
+        flex-shrink: 0 !important;
+    }
+
+    .container .grid .portfolio-item .portfolio-preview img,
+    main .grid .portfolio-item .portfolio-preview img,
+    .portfolio-bg-family .grid .portfolio-item .portfolio-preview img,
+    .portfolio-bg-events .grid .portfolio-item .portfolio-preview img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center !important;
+    }
+
+    /* REMOVE overlay completely - clean image cards */
+    .container .grid .portfolio-item .portfolio-preview .portfolio-overlay,
+    main .grid .portfolio-item .portfolio-preview .portfolio-overlay,
+    .portfolio-bg-family .grid .portfolio-item .portfolio-preview .portfolio-overlay,
+    .portfolio-bg-events .grid .portfolio-item .portfolio-preview .portfolio-overlay {
+        display: none !important;
+    }
+
+    /* Portrait text content - styles moved outside media query */
+
+    /* Family and Events text content - keep original spacing */
+    .portfolio-bg-family .grid .portfolio-item .portfolio-info,
+    .portfolio-bg-events .grid .portfolio-item .portfolio-info {
+        text-align: center !important;
+        padding: 0 0.5rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 0.5rem !important;
+    }
+
+    /* Other text content - keep original spacing */
+    .container .grid .portfolio-item .portfolio-info,
+    main .grid .portfolio-item .portfolio-info {
+        text-align: center !important;
+        padding: 0 0.5rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 0.5rem !important;
+    }
+
+    /* Portrait titles - styles moved outside media query */
+
+    /* Family, Events and other titles - keep original size */
+    .portfolio-bg-family .grid .portfolio-item .portfolio-info h3,
+    .portfolio-bg-events .grid .portfolio-item .portfolio-info h3,
+    .container .grid .portfolio-item .portfolio-info h3,
+    main .grid .portfolio-item .portfolio-info h3 {
+        font-size: 1.1rem !important;
+        margin: 0 !important;
+        font-weight: 500 !important;
+        color: #333 !important;
+        font-family: 'Poppins', sans-serif !important;
+        letter-spacing: 0.3px !important;
+    }
+
+    .container .grid .portfolio-item .portfolio-info p,
+    main .grid .portfolio-item .portfolio-info p,
+    .portfolio-bg-family .grid .portfolio-item .portfolio-info p,
+    .portfolio-bg-events .grid .portfolio-item .portfolio-info p {
+        display: none !important;
+    }
+
+    /* Portrait view gallery button - styles moved outside media query */
+
+    /* Family, Events and other view gallery buttons - keep original size */
+    .portfolio-bg-family .grid .portfolio-item .portfolio-info .view-gallery-btn,
+    .portfolio-bg-events .grid .portfolio-item .portfolio-info .view-gallery-btn,
+    .container .grid .portfolio-item .portfolio-info .view-gallery-btn,
+    main .grid .portfolio-item .portfolio-info .view-gallery-btn {
+        display: inline-block !important;
+        background: #6B8E5A !important;
+        color: white !important;
+        padding: 0.5rem 1rem !important;
+        border-radius: 18px !important;
+        font-size: 0.75rem !important;
+        font-weight: 500 !important;
+        text-decoration: none !important;
+        transition: all 0.3s ease !important;
+        border: none !important;
+        cursor: pointer !important;
+        font-family: 'Poppins', sans-serif !important;
+        letter-spacing: 0.2px !important;
+        margin-top: -0.1rem !important;
+    }
+
+    /* Portrait button active state - styles moved outside media query */
+
+    /* Family, Events and other button active states */
+    .portfolio-bg-family .grid .portfolio-item .portfolio-info .view-gallery-btn:active,
+    .portfolio-bg-events .grid .portfolio-item .portfolio-info .view-gallery-btn:active,
+    .container .grid .portfolio-item .portfolio-info .view-gallery-btn:active,
+    main .grid .portfolio-item .portfolio-info .view-gallery-btn:active {
+        background: #5a7449 !important;
+        transform: scale(0.98) !important;
+    }
+
+    /* GALLERY PAGES MOBILE STYLES - Pinterest-style 2 columns */
+
+    /* Hide gallery header text on mobile - keep only photos */
+    .gallery-header h1,
+    .gallery-header p {
+        display: none !important;
+    }
+
+    /* Mobile masonry - 2 columns Pinterest style */
+    .masonry-grid {
+        column-count: 2 !important;
+        column-gap: 0.5rem !important;
+        margin: 1rem 0 !important;
+        padding: 0 0.5rem !important;
+    }
+
+    /* Mobile masonry items - Pinterest style */
+    .masonry-item {
+        margin-bottom: 0.5rem !important;
+        border-radius: 8px !important;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+        overflow: hidden !important;
+        break-inside: avoid !important;
+        background: white !important;
+    }
+
+    .masonry-item img {
+        width: 100% !important;
+        height: auto !important;
+        display: block !important;
+        border-radius: 8px !important;
+    }
+
+    /* Remove hover effects on mobile and item overlays */
+    .masonry-item:hover {
+        transform: none !important;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+    }
+
+    .masonry-item img:hover {
+        transform: none !important;
+    }
+
+    .item-overlay {
+        display: none !important;
+    }
+
+    /* Back button mobile styling */
+    .back-button {
+        font-size: 0.9rem !important;
+        padding: 0.6rem 1.2rem !important;
+        margin: 0.5rem 0 1rem 0 !important;
+        border-radius: 20px !important;
+    }
+
+    /* Mobile lightbox adjustments */
+    .lightbox-close {
+        top: 10px !important;
+        right: 10px !important;
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 1.5rem !important;
+    }
+
+    .lightbox-nav {
+        width: 50px !important;
+        height: 50px !important;
+        font-size: 1.2rem !important;
+    }
+
+    .lightbox-prev {
+        left: 10px !important;
+    }
+
+    .lightbox-next {
+        right: 10px !important;
+    }
+
+    .lightbox-counter {
+        bottom: 20px !important;
+        font-size: 0.9rem !important;
+        padding: 0.4rem 0.8rem !important;
+    }
+
+    .lightbox-content {
+        max-width: 95vw !important;
+        max-height: 85vh !important;
+    }
+
+    .lightbox-image {
+        max-height: 85vh !important;
+    }
+
+    /* Gallery container mobile adjustments */
+    .gallery-container {
+        padding: 1rem 0.5rem !important;
+        max-width: 100% !important;
+    }
+
+    /* Add visual indicator for horizontal scroll - only for scrolling grids */
+    .container .grid::after,
+    main .grid::after,
+    .portfolio-bg-family .grid::after,
+    .portfolio-bg-events .grid::after {
+        content: "" !important;
+        flex: 0 0 1px !important;
+    }
+
+    /* FINAL OVERRIDE - STRONGEST selectors for portrait services horizontal layout */
+    body #services .pricing-category:first-of-type .pricing-cards,
+    html body #services .pricing-category:first-of-type .pricing-cards {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        scroll-behavior: smooth !important;
+    }
+
+    body #services .pricing-category:first-of-type .pricing-card,
+    html body #services .pricing-category:first-of-type .pricing-card {
+        flex: 0 0 280px !important;
+        width: 280px !important;
+        min-width: 280px !important;
+        max-width: 280px !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+}

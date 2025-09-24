@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Photography - Sasha S Photos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../style.css">
+    <!-- Mobile-specific styles loaded conditionally -->
+    <link rel="stylesheet" href="../../mobile.css" media="screen and (max-width: 768px)">
+    <style>
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-header h1 {
+            font-size: 2.5rem;
+            color: #2C2C2C;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .masonry-grid {
+            column-count: 4;
+            column-gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .masonry-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .masonry-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+
+        .masonry-item img:hover {
+            transform: scale(1.02);
+        }
+
+        .masonry-item.small img { height: 200px; object-fit: cover; }
+        .masonry-item.medium img { height: 300px; object-fit: cover; }
+        .masonry-item.large img { height: 400px; object-fit: cover; }
+        .masonry-item.tall img { height: 500px; object-fit: cover; }
+
+        .item-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: end;
+        }
+
+        .masonry-item:hover .item-overlay {
+            opacity: 1;
+        }
+
+        .item-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-info p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 2001;
+            background: rgba(0,0,0,0.5);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(0,0,0,0.8);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(0,0,0,0.8);
+        }
+
+        .lightbox-prev {
+            left: 30px;
+        }
+
+        .lightbox-next {
+            right: 30px;
+        }
+
+        .lightbox-counter {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 1.1rem;
+            background: rgba(0,0,0,0.5);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+
+        .back-button {
+            background: #6B8E5A;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            display: inline-block;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #5a7549;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 1200px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+
+            .gallery-header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .masonry-grid {
+                column-count: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="../../index.html" class="logo">Sasha S Photos</a>
+            <ul class="nav-links">
+                <li><a href="../../index.html#home">Home</a></li>
+                <li><a href="../../index.html#portfolio">Portfolio</a></li>
+                <li><a href="../../index.html#services">Services</a></li>
+                <li><a href="../../index.html#about">About</a></li>
+                <li><a href="../../index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main style="padding-top: 120px;">
+        <div class="container">
+            <a href="../portraits.html" class="back-button">← Back to Portraits</a>
+
+            <div class="gallery-container">
+                <div class="gallery-header">
+                    <h1>Studio Photography</h1>
+                    <p>Professional lighting and controlled environment for perfect portrait sessions. Click any image to view in full size.</p>
+                </div>
+
+                <div class="masonry-grid">
+                    <div class="masonry-item medium" data-index="0">
+                        <img src="../../Studio shoots/1a4d9c676fcd81dd62276d7c9db8d5cb.jpg" alt="Studio Portrait 1" loading="lazy">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <h3>Classic Studio Portrait</h3>
+                                <p>Professional lighting and composition</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="masonry-item large" data-index="1">
+                        <img src="../../Studio shoots/639f38bb1b1751c0bd1e75f824e46c1a.jpg" alt="Studio Portrait 2" loading="lazy">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <h3>Dramatic Studio Lighting</h3>
+                                <p>High contrast professional setup</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="masonry-item tall" data-index="2">
+                        <img src="../../Studio shoots/67e1da3e03128b757ec6c60af6014545.jpg" alt="Studio Portrait 3" loading="lazy">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <h3>Elegant Studio Session</h3>
+                                <p>Sophisticated controlled lighting</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="masonry-item small" data-index="3">
+                        <img src="../../Studio shoots/900b66574bef0f6c1b65f3aaf9c46dff.jpg" alt="Studio Portrait 4" loading="lazy">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <h3>Professional Headshots</h3>
+                                <p>Corporate portrait excellence</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="masonry-item medium" data-index="4">
+                        <img src="../../Studio shoots/969e66a03d0b12fb7a28ce03b97f45dc.jpg" alt="Studio Portrait 5" loading="lazy">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <h3>Creative Studio Art</h3>
+                                <p>Artistic lighting techniques</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="masonry-item large" data-index="5">
+                        <img src="../../Studio shoots/ac651beb62122724272a56776a494d94.jpg" alt="Studio Portrait 6" loading="lazy">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <h3>Soft Light Portrait</h3>
+                                <p>Gentle studio illumination</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="masonry-item small" data-index="6">
+                        <img src="../../Studio shoots/cceb45226c1fe448d7920547cb3be614.jpg" alt="Studio Portrait 7" loading="lazy">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <h3>Fashion Studio Work</h3>
+                                <p>Modern fashion photography</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="masonry-item medium" data-index="7">
+                        <img src="../../Studio shoots/d0a5e2720e64cb58e09641fc6a31477d.jpg" alt="Studio Portrait 8" loading="lazy">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <h3>Corporate Excellence</h3>
+                                <p>Professional business portraits</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="masonry-item tall" data-index="8">
+                        <img src="../../Studio shoots/dark femme.jpg" alt="Studio Portrait 9" loading="lazy">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <h3>Dark Femme</h3>
+                                <p>Moody artistic studio portrait</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="masonry-item medium" data-index="9">
+                        <img src="../../Studio shoots/dfb76bc672651250e02db755f606265c.jpg" alt="Studio Portrait 10" loading="lazy">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <h3>Perfect Studio Light</h3>
+                                <p>Controlled environment mastery</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev">‹</button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext">›</button>
+        <div class="lightbox-content">
+            <img class="lightbox-image" id="lightboxImage" src="" alt="">
+        </div>
+        <div class="lightbox-counter">
+            <span id="lightboxCurrent">1</span> / <span id="lightboxTotal">10</span>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Sasha S Photos. All rights reserved. | San Diego, CA</p>
+        </div>
+    </footer>
+
+    <script>
+        const galleryImages = [
+            { src: "../../Studio shoots/1a4d9c676fcd81dd62276d7c9db8d5cb.jpg", title: "Classic Studio Portrait", description: "Professional lighting and composition" },
+            { src: "../../Studio shoots/639f38bb1b1751c0bd1e75f824e46c1a.jpg", title: "Dramatic Studio Lighting", description: "High contrast professional setup" },
+            { src: "../../Studio shoots/67e1da3e03128b757ec6c60af6014545.jpg", title: "Elegant Studio Session", description: "Sophisticated controlled lighting" },
+            { src: "../../Studio shoots/900b66574bef0f6c1b65f3aaf9c46dff.jpg", title: "Professional Headshots", description: "Corporate portrait excellence" },
+            { src: "../../Studio shoots/969e66a03d0b12fb7a28ce03b97f45dc.jpg", title: "Creative Studio Art", description: "Artistic lighting techniques" },
+            { src: "../../Studio shoots/ac651beb62122724272a56776a494d94.jpg", title: "Soft Light Portrait", description: "Gentle studio illumination" },
+            { src: "../../Studio shoots/cceb45226c1fe448d7920547cb3be614.jpg", title: "Fashion Studio Work", description: "Modern fashion photography" },
+            { src: "../../Studio shoots/d0a5e2720e64cb58e09641fc6a31477d.jpg", title: "Corporate Excellence", description: "Professional business portraits" },
+            { src: "../../Studio shoots/dark femme.jpg", title: "Dark Femme", description: "Moody artistic studio portrait" },
+            { src: "../../Studio shoots/dfb76bc672651250e02db755f606265c.jpg", title: "Perfect Studio Light", description: "Controlled environment mastery" }
+        ];
+
+        let currentImageIndex = 0;
+
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+        const lightboxCurrent = document.getElementById('lightboxCurrent');
+        const lightboxTotal = document.getElementById('lightboxTotal');
+        const masonryItems = document.querySelectorAll('.masonry-item');
+
+        lightboxTotal.textContent = galleryImages.length;
+
+        function openLightbox(index) {
+            currentImageIndex = index;
+            updateLightbox();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function updateLightbox() {
+            const image = galleryImages[currentImageIndex];
+            lightboxImage.src = image.src;
+            lightboxImage.alt = image.title;
+            lightboxCurrent.textContent = currentImageIndex + 1;
+        }
+
+        function navigateLightbox(direction) {
+            if (direction === 'prev' && currentImageIndex > 0) {
+                currentImageIndex--;
+            } else if (direction === 'next' && currentImageIndex < galleryImages.length - 1) {
+                currentImageIndex++;
+            }
+            updateLightbox();
+        }
+
+        masonryItems.forEach((item) => {
+            item.addEventListener('click', () => {
+                const index = parseInt(item.getAttribute('data-index'));
+                openLightbox(index);
+            });
+        });
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxPrev.addEventListener('click', () => navigateLightbox('prev'));
+        lightboxNext.addEventListener('click', () => navigateLightbox('next'));
+
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('active')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') navigateLightbox('prev');
+                if (e.key === 'ArrowRight') navigateLightbox('next');
+            }
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+    </script>
+    <script src="../../script.js"></script>
+</body>
+</html>

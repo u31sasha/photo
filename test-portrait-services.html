@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Portrait Services Mobile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mobile.css">
+    <style>
+        body { padding: 20px; background: #f0f0f0; }
+        .test-info { background: white; padding: 10px; margin: 10px 0; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div class="test-info">
+        <h2>Portrait Services Test</h2>
+        <p>Open in mobile view (DevTools -> responsive mode, width < 768px)</p>
+        <p>Should be swipeable horizontally like Tinder - cards side by side!</p>
+        <p>🔴 If cards are stacked vertically = BUG</p>
+        <p>✅ If cards are side by side horizontally = SUCCESS</p>
+    </div>
+
+    <section id="services" class="section">
+        <div class="container">
+            <h1 class="page-title">Photography Services</h1>
+
+            <!-- Portrait Photography -->
+            <div class="pricing-category">
+                <h2>Portrait Photography</h2>
+                <div class="pricing-cards">
+                    <div class="pricing-card">
+                        <div class="card-header">
+                            <div class="card-title">Starter</div>
+                            <div class="card-price">Starts at $200</div>
+                            <div class="card-duration">30 minutes</div>
+                        </div>
+                        <ul class="card-features">
+                            <li><span class="icon included">✅</span> 20 professionally edited photos</li>
+                            <li><span class="icon included">✅</span> Natural retouch</li>
+                            <li><span class="icon included">✅</span> 1 location</li>
+                            <li><span class="icon included">✅</span> Online gallery delivery</li>
+                            <li><span class="icon disabled">✅</span> <span class="disabled">Album included</span></li>
+                            <li><span class="icon disabled">✅</span> <span class="disabled">Additional location</span></li>
+                        </ul>
+                        <a href="#contact" class="card-button">Book Now</a>
+                    </div>
+
+                    <div class="pricing-card popular">
+                        <div class="popular-badge">Most Popular</div>
+                        <div class="card-header">
+                            <div class="card-title">Standard</div>
+                            <div class="card-price">Starts at $350</div>
+                            <div class="card-duration">60 minutes</div>
+                        </div>
+                        <ul class="card-features">
+                            <li><span class="icon included">✅</span> 40 professionally edited photos</li>
+                            <li><span class="icon included">✅</span> Advanced retouch</li>
+                            <li><span class="icon included">✅</span> Up to 2 locations</li>
+                            <li><span class="icon included">✅</span> Curated favorites gallery</li>
+                            <li><span class="icon included">✅</span> Print release for personal use</li>
+                            <li><span class="icon disabled">✅</span> <span class="disabled">Premium album</span></li>
+                        </ul>
+                        <a href="#contact" class="card-button">Book Now</a>
+                    </div>
+
+                    <div class="pricing-card">
+                        <div class="card-header">
+                            <div class="card-title">Premium</div>
+                            <div class="card-price">Starts at $520</div>
+                            <div class="card-duration">90 minutes</div>
+                        </div>
+                        <ul class="card-features">
+                            <li><span class="icon included">✅</span> 70+ professionally edited photos</li>
+                            <li><span class="icon included">✅</span> Premium retouch</li>
+                            <li><span class="icon included">✅</span> Up to 3 locations</li>
+                            <li><span class="icon included">✅</span> Album included</li>
+                            <li><span class="icon included">✅</span> Rush delivery available</li>
+                            <li><span class="icon included">✅</span> Styling consultation</li>
+                        </ul>
+                        <a href="#contact" class="card-button">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
